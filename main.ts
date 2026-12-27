@@ -1,2 +1,7 @@
-f=require('fs'),d=f.readdirSync('/input')[0],s=''+f.readFileSync('/input/'+d)
-f.writeFileSync('/output/'+d.slice(0,-3)+'.out',(s&&s.replace(/\n?$/,'\n')).replace(/[^\n]+/g,l=>[...l].reverse().join('')))
+const fs = require('fs');
+const file = fs.readdirSync('/input')[0];
+const text = fs.readFileSync('/input/' + file, 'utf8');
+const lines = text.split('\n');
+const result = lines.map(line => [...line].reverse().join('')).join('\n');
+const output = text && !text.endsWith('\n') ? result + '\n' : result;
+fs.writeFileSync('/output/' + file.replace('.in', '.out'), output);
